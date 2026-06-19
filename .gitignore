@@ -1,0 +1,6 @@
+.env
+wc_predictor.db
+.cache/
+__pycache__/
+*.pyc
+.DS_Store
