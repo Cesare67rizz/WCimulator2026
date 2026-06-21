@@ -160,8 +160,8 @@ def get_todays_data() -> dict:
 
         # Odds
         odds_list = comp.get("odds", [])
-        if odds_list:
-            o = odds_list[0]
+        o = next((x for x in odds_list if x is not None), None) if odds_list else None
+        if o is not None:
             ml = o.get("moneyline", {})
             home_ml = ml.get("home", {}).get("close", {}).get("odds")
             away_ml = ml.get("away", {}).get("close", {}).get("odds")
